@@ -1,16 +1,16 @@
 # STATE
 
 Phase: execution
-Updated: 1796955611
+Updated: 1796955638
 AVAILABLE: ATI-003 ATI-004 ATI-005 
-CLAIMED: ATI-002 
+CLAIMED: -
 BLOCKED: -
-REVIEW: -
+REVIEW: ATI-002 
 INTEGRATED: ATI-001 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-ATI-002 | CLAIMED | atin-2 | until 1796958311
+ATI-002 | REVIEW | atin-2 | until 1796970038
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):

@@ -2,6 +2,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796953274	start	-	1	-	10000	-	claude-code
 1796953274	start	-	1	-	9000	-	claude-code
 1796953274	clock	-	0	-	0	-	claude-code
@@ -88,3 +89,51 @@
 1796954713	hook-pr-sync	ATI-001	0	-	7000	atin-1	claude-code
 1796954720	hook-status	-	0	-	6000	atin-1	claude-code
 1796954728	checkpoint	ATI-001	0	-	5000	atin-1	claude-code
+1796954741	done	ATI-001	2	error	1000	atin-1	claude-code
+1796954738	hook-inbox	-	0	-	5000	atin-1	claude-code
+1796954752	done	ATI-001	2	error	0	atin-1	claude-code
+1796954756	hook-inbox	-	0	-	4000	atin-1	claude-code
+1796954763	hook-pr-sync	ATI-002	0	-	7000	atin-2	claude-code
+1796954764	hook-inbox	-	0	-	7000	atin-2	claude-code
+1796954770	hook-status	-	0	-	6000	atin-2	claude-code
+1796954777	done	ATI-001	3	ui-shots-missing	7000	atin-1	claude-code
+1796954791	done	ATI-001	0	-	11000	atin-1	claude-code
+1796954810	msg	-	0	-	7000	atin-1	claude-code
+1796954817	next	-	0	-	1000	atin-1	claude-code
+1796954822	hook-inbox	-	0	-	6000	atin-1	claude-code
+1796954853	status	-	0	-	7000	-	claude-code
+1796954875	review	ATI-001	3	conflict	6000	atin-r	claude-code
+1796954881	status	ATI-001	0	-	6000	atin-r	claude-code
+1796955375	whoami	-	2	unknown-command	0	atin-r	claude-code
+1796954912	register-reviewer	-	0	-	10000	Victor	claude-code
+1796954931	review	ATI-001	0	-	17000	atin-r	claude-code
+1796954948	status	ATI-001	0	-	0	atin-r	claude-code
+1796954957	hook-inbox	-	0	-	13000	atin-2	claude-code
+1796954955	hook-heartbeat	ATI-002	0	-	17000	atin-2	claude-code
+1796954960	status	ATI-001	0	-	14000	-	claude-code
+1796954987	status	ATI-001	0	-	9000	-	claude-code
+1796955018	review	ATI-001	3	head-moved	9000	atin-r	claude-code
+1796955034	review	ATI-001	0	-	13000	atin-r	claude-code
+1796955048	wait	ATI-001	0	-	231000	atin-1	claude-code
+1796955055	hook-pr-sync	ATI-001	0	-	15000	atin-1	claude-code
+1796955059	hook-inbox	-	0	-	19000	atin-1	claude-code
+1796955055	hook-heartbeat	ATI-001	0	-	27000	atin-1	claude-code
+1796955070	hook-status	-	0	-	19000	atin-1	claude-code
+1796955113	merge	ATI-001	0	-	83000	atin-1	claude-code
+1796955128	merge	ATI-001	0	-	83000	atin-1	claude-code
+1796955144	next	-	0	-	8000	atin-1	claude-code
+1796955152	status	-	0	-	0	-	claude-code
+1796955154	hook-inbox	-	0	-	6000	atin-1	claude-code
+1796955157	inbox	-	0	-	21000	atin-1	claude-code
+1796955178	msg	-	0	-	8000	atin-1	claude-code
+1796955181	hook-pr-sync	ATI-002	0	-	8000	atin-2	claude-code
+1796955189	hook-status	-	0	-	0	atin-2	claude-code
+1796955183	hook-inbox	-	0	-	7000	atin-2	claude-code
+1796955190	hook-inbox	-	0	-	5000	atin-1	claude-code
+1796955210	hook-inbox	-	0	-	7000	atin-2	claude-code
+1796955375	design	-	-	-	-	atin-2	claude-code
+1796955290	integrate	ATI-001	0	-	12000	atin-1	claude-code
+1796955314	wait	ATI-001	0	-	133000	atin-1	claude-code
+1796955322	hook-inbox	-	0	-	11000	atin-1	claude-code
+1796955322	hook-inbox	-	0	-	11000	atin-2	claude-code
+1796955361	lint	-	0	-	7000	atin-2	claude-code

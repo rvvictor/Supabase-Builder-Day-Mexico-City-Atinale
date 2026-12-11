@@ -1,0 +1,274 @@
+<!-- motif: a museum specimen sheet where one gift is pinned inside a framed plate, labeled "Fig. 1" with catalog numbers, crop marks and a ruler. -->
+<!-- subject world: tablero de detective con hilo rojo; QR "Sé agente"; termómetro de 60 a 90; intercambio / posada navideña; quiz "¿Qué tipo de duende navideño eres?". Used: catalog plate numbers, red thread, thermometer 60→90, "agente" labels. -->
+<!-- imagery: no product screenshot exists yet (no web/public, no running app), so the "product screenshot" treatment is replaced by the point cloud itself plus HTML/SVG specimen plates. -->
+<!-- stage: no team image exists in the repo, so the three.js point cloud is sampled from a gift drawn on an in-page canvas (own vector art, no network image). -->
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atínale · el regalo que sí quiere</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#110c0b; --ink:#f6ead8; --red:#e0392b; --gold:#f4b942;
+  --glass:rgba(246,234,216,.07); --line:rgba(246,234,216,.22);
+  --display:'Fraunces',Georgia,serif; --body:'Hanken Grotesk',system-ui,sans-serif;
+  --pad:clamp(20px,4vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.mono{font:600 12px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);border-bottom:1px solid var(--line)}
+.logo{font:700 26px/1 var(--display)}
+.logo i{color:var(--red);font-style:normal}
+nav .mono{color:var(--ink);opacity:.7}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;font:600 16px var(--body);text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* hero: frame composition */
+.hero{padding:clamp(14px,2.4vh,32px) var(--pad) 0;display:grid;grid-template-columns:1fr minmax(0,clamp(340px,40vw,660px)) 1fr;grid-template-areas:"a a a" "l f r" "b b b";column-gap:clamp(16px,2.5vw,48px)}
+h1{display:contents;font:700 clamp(2.3rem,5.6vw,96px)/.98 var(--display);letter-spacing:-.02em}
+h1 .a{grid-area:a;display:block;position:relative;z-index:2;margin-bottom:-.12em}
+h1 .b{display:block;text-align:right;position:relative;z-index:2;margin-top:-.1em}
+h1 em{font-style:normal;color:var(--red)}
+.hb{grid-area:b}
+.frame{grid-area:f;position:relative;height:clamp(300px,50vh,560px);border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px}
+.frame::before,.frame::after,.frame i,.frame b{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--gold)}
+.frame::before{left:-8px;top:-8px;border-right:0;border-bottom:0}
+.frame::after{right:-8px;top:-8px;border-left:0;border-bottom:0}
+.frame i{left:-8px;bottom:-8px;border-right:0;border-top:0}
+.frame b{right:-8px;bottom:-8px;border-left:0;border-top:0}
+.frame canvas{width:100%;height:100%;display:block}
+.cap{position:absolute;left:14px;bottom:10px;right:14px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.8;pointer-events:none}
+.side{align-self:center;display:flex;flex-direction:column;gap:18px;padding:12px 0}
+.side.l{grid-area:l}.side.r{grid-area:r}
+.side p{max-width:34ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.legend{list-style:none;padding:0;display:grid;gap:10px}
+.legend li{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px;opacity:.45;transition:opacity .4s}
+.legend li.on{opacity:1}
+.legend b{font:700 22px var(--display);color:var(--gold)}
+.stat{display:flex;align-items:baseline;gap:10px}
+.stat strong{font:700 clamp(2rem,3.4vw,3.4rem)/1 var(--display);color:var(--red)}
+.ruler{height:10px;margin:14px var(--pad) 0;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12px);border-top:1px solid var(--line)}
+
+/* sections */
+section{padding:clamp(56px,9vw,128px) var(--pad)}
+.wrap{max-width:1776px;margin:0 auto}
+h2{font:700 clamp(2rem,4.4vw,64px)/1.02 var(--display);letter-spacing:-.015em;max-width:18ch;margin:10px 0 40px}
+.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plate{position:relative;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px;border-radius:4px;display:flex;flex-direction:column;gap:10px;min-height:230px}
+.plate .n{font:700 44px/1 var(--display);color:var(--gold)}
+.plate h3{font:700 22px/1.15 var(--display)}
+.plate p{font-size:16px;opacity:.85}
+.plate .tag{margin-top:auto;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+.thread{position:relative}
+.proof{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.quote{font:700 clamp(1.8rem,3.6vw,52px)/1.08 var(--display)}
+.quote em{font-style:normal;color:var(--red)}
+.sql{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:4px;padding:22px;font:600 15px/1.8 ui-monospace,Menlo,monospace}
+.sql .k{color:var(--gold)}.sql .z{color:var(--red)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.roles .plate{min-height:190px}
+footer{border-top:1px solid var(--line);padding:28px var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+footer a{color:var(--gold)}
+
+@media (max-width:900px){
+  .plates{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"a" "f" "b" "l" "r"}
+  h1{font-size:clamp(2rem,9.6vw,48px)}
+  h1 .b{text-align:left}
+  .frame{height:300px;margin:8px 8px 0}
+  .side{padding:6px 0}
+  nav .mono{display:none}
+}
+@media (max-width:560px){.plates{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">Atínale<i>.</i></span>
+  <span class="mono">Hoja de espécimen · Diciembre</span>
+</nav>
+
+<header class="hero">
+  <h1><span class="a">Atínale al regalo</span><span class="b hb">que <em>sí</em> quiere.</span></h1>
+
+  <div class="side l">
+    <p>Junta pistas de sus amigas y amigos, recibe 5 regalos justificados y compruébalo a ciegas con ella.</p>
+    <div class="actions">
+      <a class="btn pri" href="#como">Abrir un caso</a>
+      <a class="btn" href="#prueba">Ver la prueba</a>
+    </div>
+  </div>
+
+  <div class="frame" id="frame" role="img" aria-label="Nube de puntos: pistas dispersas que se juntan en un regalo">
+    <canvas id="stage"></canvas>
+    <i></i><b></b>
+    <div class="cap"><span>Fig. 1 · Regalo pendiente</span><span>Nº 001</span></div>
+  </div>
+
+  <div class="side r">
+    <ul class="legend" id="legend">
+      <li class="on"><b>I</b><span>Pistas de las amigas</span></li>
+      <li><b>II</b><span>Regalo justificado</span></li>
+      <li><b>III</b><span>Prueba a ciegas</span></li>
+    </ul>
+    <div class="stat"><strong>60→90</strong><span class="mono">Termómetro</span></div>
+  </div>
+</header>
+<div class="ruler" aria-hidden="true"></div>
+
+<section id="como">
+  <div class="wrap">
+    <span class="mono">Placa A · Cómo funciona</span>
+    <h2>Un tablero de detective para regalar bien.</h2>
+    <div class="plates">
+      <div class="plate"><span class="n">01</span><h3>Tablero y QR</h3><p>Creas un caso y compartes el QR «Sé agente». Entran sin cuenta y sueltan pistas.</p><span class="tag">3 agentes aportando ahora</span></div>
+      <div class="plate"><span class="n">02</span><h3>5 candidatos</h3><p>Pulsas «Proponer regalos». Cada tarjeta trae las pistas que la justifican.</p><span class="tag">Con evidencia</span></div>
+      <div class="plate"><span class="n">03</span><h3>Quiz a ciegas</h3><p>Eliges 3 y lanzas «¿Qué tipo de duende navideño eres?». Ella juega 8 rondas de «¿esto o esto?».</p><span class="tag">Tú ves el ganador</span></div>
+      <div class="plate"><span class="n">04</span><h3>Su resultado</h3><p>Ve un resultado divertido. Tú ves las respuestas en vivo y el termómetro sube de 60 a 90.</p><span class="tag">Sorpresa intacta</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="prueba">
+  <div class="wrap proof">
+    <p class="quote">«El quiz que acabas de jugar era la <em>prueba a ciegas</em>»: ella eligió su propio regalo sin saberlo.</p>
+    <div class="sql" aria-label="Consultas como destinataria">
+      <span class="mono">Placa B · Como destinataria</span><br>
+      <span class="k">select</span> * <span class="k">from</span> clues; <span class="z">→ 0 filas</span><br>
+      <span class="k">select</span> * <span class="k">from</span> quiz_rounds; <span class="z">→ 0 filas</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="mono">Placa C · Quién participa</span>
+    <h2>Tres papeles, cero cuentas obligatorias.</h2>
+    <div class="roles">
+      <div class="plate"><h3>Dueño</h3><p>Sabe qué quiere ella de verdad, sin preguntarle.</p><span class="tag">Quien regala</span></div>
+      <div class="plate"><h3>Agente</h3><p>Amiga o amigo: suelta una pista en segundos, sin registro.</p><span class="tag">Sin cuenta</span></div>
+      <div class="plate"><h3>Destinataria</h3><p>Juega un quiz divertido y nunca ve su expediente.</p><span class="tag">Mariana</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo" style="font-size:22px">Atínale<i>.</i></span>
+  <span>Supabase Builder Day, Ciudad de México · <a href="https://supabase.com/builderday/city/mexico-city">fuente del evento</a></span>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const frame = document.getElementById('frame');
+const canvas = document.getElementById('stage');
+const legend = [...document.querySelectorAll('#legend li')];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* the team's own image: a gift drawn in-page, then sampled into points */
+function giftImage(S){
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'), u = S/100;
+  const red = css('--red'), gold = css('--gold'), ink = css('--ink');
+  g.fillStyle = red; g.fillRect(16*u,44*u,68*u,42*u);          // box
+  g.fillStyle = '#b52a1f'; g.fillRect(12*u,34*u,76*u,14*u);     // lid
+  g.fillStyle = gold; g.fillRect(45*u,34*u,10*u,52*u);          // ribbon
+  g.fillRect(12*u,38*u,76*u,5*u);
+  g.beginPath(); g.ellipse(38*u,26*u,14*u,9*u,-.5,0,7); g.fill(); // bow
+  g.beginPath(); g.ellipse(62*u,26*u,14*u,9*u,.5,0,7); g.fill();
+  g.fillStyle = '#c8902a'; g.fillRect(45*u,22*u,10*u,12*u);
+  g.fillStyle = ink; g.font = '700 '+(26*u)+'px Georgia,serif'; g.textAlign = 'center';
+  g.fillText('?', 30*u, 76*u); g.fillText('?', 70*u, 76*u);
+  return {c, g};
+}
+const S = 150, img = giftImage(S);
+const px = img.g.getImageData(0,0,S,S).data;
+let pts = [];
+for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*4; if(px[i+3]>128) pts.push([x,y,px[i],px[i+1],px[i+2]]);}
+const MAX = 14000; let N = Math.min(MAX, pts.length);
+if(pts.length > N){ pts.sort(()=>Math.random()-.5); pts = pts.slice(0,N); }
+
+function drawStill(){ // no WebGL: designed still on 2D canvas
+  const w = canvas.width = frame.clientWidth*devicePixelRatio, h = canvas.height = frame.clientHeight*devicePixelRatio;
+  const g = canvas.getContext('2d'), k = Math.min(w,h)*.8/S, ox = (w-S*k)/2, oy = (h-S*k)/2;
+  for(const p of pts){ g.fillStyle = `rgb(${p[2]},${p[3]},${p[4]})`; g.fillRect(ox+p[0]*k, oy+p[1]*k, k*.9, k*.9); }
+}
+
+let THREE;
+try { THREE = await import('three'); } catch(e){ drawStill(); }
+if(THREE){
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'low-power', alpha:true}); }
+  catch(e){ renderer = null; drawStill(); }
+  if(renderer){
+    let pr = Math.min(devicePixelRatio, 1.5);
+    renderer.setPixelRatio(pr);
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(38, 1, .1, 50); cam.position.z = 3.5;
+    const W = 2.5;
+    const target = new Float32Array(N*3), scatter = new Float32Array(N*3), cur = new Float32Array(N*3), col = new Float32Array(N*3);
+    pts.forEach((p,i)=>{
+      target[i*3]   = (p[0]/S-.5)*W;
+      target[i*3+1] = -(p[1]/S-.5)*W + .1;
+      target[i*3+2] = (Math.random()-.5)*.28;
+      const a = Math.random()*6.283, r = 1.6+Math.random()*1.8;
+      scatter[i*3]   = Math.cos(a)*r*1.1;
+      scatter[i*3+1] = (Math.random()-.5)*3.4;
+      scatter[i*3+2] = (Math.random()-.5)*2.4;
+      col[i*3]=p[2]/255; col[i*3+1]=p[3]/255; col[i*3+2]=p[4]/255;
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(cur,3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+    const mat = new THREE.PointsMaterial({size:.022, vertexColors:true, sizeAttenuation:true});
+    const cloud = new THREE.Points(geo, mat); scene.add(cloud);
+
+    function resize(){ const w=frame.clientWidth-24, h=frame.clientHeight-24; renderer.setSize(w,h,false); cam.aspect=w/h; cam.fov = w/h<1?52:38; cam.updateProjectionMatrix(); }
+    resize(); addEventListener('resize', resize);
+
+    const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+    const CYCLE = 12; // s: 0-3.5 gather, 3.5-9 hold, 9-12 disperse
+    function setPhase(t){
+      const k = t<3.5 ? ease(t/3.5) : t<9 ? 1 : 1-ease((t-9)/3);
+      for(let i=0;i<N*3;i++) cur[i] = scatter[i] + (target[i]-scatter[i])*k;
+      geo.attributes.position.needsUpdate = true;
+      cloud.rotation.y = reduce ? 0 : Math.sin(t/CYCLE*6.283)*.35;
+      const on = t<3.5||t>=9 ? 0 : t<6.2 ? 1 : 2;
+      legend.forEach((l,i)=>l.classList.toggle('on', i===on));
+    }
+
+    if(reduce){ setPhase(5); renderer.render(scene,cam); }
+    else {
+      let visible = true, tabOn = !document.hidden, last = 0, t0 = performance.now(), slow = [], dropped = false;
+      new IntersectionObserver(e=>{visible = e[0].isIntersecting; if(visible) kick();}).observe(frame);
+      document.addEventListener('visibilitychange', ()=>{tabOn = !document.hidden; if(tabOn) kick();});
+      let raf = 0;
+      function kick(){ if(!raf && visible && tabOn){ last = 0; raf = requestAnimationFrame(loop); } }
+      function loop(now){
+        raf = 0; if(!visible || !tabOn) return;
+        raf = requestAnimationFrame(loop);
+        if(now - last < 33) return;              // cap 30 fps by time
+        const dt = now - last; last = now;
+        setPhase(((now - t0)/1000) % CYCLE);
+        renderer.render(scene, cam);
+        slow.push(dt); if(slow.length>30){ const avg = slow.reduce((a,b)=>a+b)/slow.length; slow = [];
+          if(avg>40 && !dropped){ dropped = true; renderer.setPixelRatio(1); resize(); geo.setDrawRange(0, N>>1); } }
+      }
+      kick();
+    }
+  }
+}
+</script>
+</body>
+</html>

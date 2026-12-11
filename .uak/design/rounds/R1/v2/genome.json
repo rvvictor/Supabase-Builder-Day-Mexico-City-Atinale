@@ -1,0 +1,44 @@
+{
+  "id": "R1-v2",
+  "round": "R1",
+  "variant": 2,
+  "seed": 14648,
+  "screen": "landing",
+  "genes": {
+    "type": "mono-led",
+    "scale": "standard",
+    "color": "light paper",
+    "layout": "full-bleed media",
+    "components": "solid blocks",
+    "imagery": "video loop",
+    "motion": "pointer",
+    "voice": "bold claim",
+    "stage": "canvas 2D generative"
+  },
+  "recipe": "landing-story",
+  "why": {
+    "type": "spread",
+    "scale": "spread",
+    "color": "spread",
+    "layout": "spread",
+    "components": "spread",
+    "imagery": "spread",
+    "motion": "spread",
+    "voice": "spread",
+    "stage": "spread"
+  },
+  "ground": "light",
+  "creativity": 3,
+  "composition": "number grid",
+  "motif": {
+    "family": "signage",
+    "text": "the page is enamel signage on a wall: riveted plates with thick borders, stencil mono numbers, one painted sign per idea."
+  },
+  "fonts": {
+    "display": "Space Mono",
+    "display_weights": "700",
+    "body": "Spline Sans",
+    "body_weights": "400;600",
+    "url": "https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Spline+Sans:wght@400;600&display=swap"
+  }
+}

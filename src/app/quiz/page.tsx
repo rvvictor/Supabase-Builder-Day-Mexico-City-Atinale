@@ -43,7 +43,7 @@ function Quiz() {
   }
 
   return (
-    <main className="page"><style>{'.navbar .seg{display:none}'}</style><div className="layout-flow" style={{ maxWidth: 720 }}>
+    <main className="page"><style>{'.navbar .seg{display:none}'}</style><div className="layout-flow" style={{ maxWidth: 1000 }}>
       <div className="page-header"><div><h1>¿Qué tipo de duende navideño eres?</h1>{!done && <p>Ronda {pos} de {TOTAL} · elige sin pensar</p>}</div></div>
       {error && <div className="surface">{error}</div>}
       {!error && !token && <div className="surface">Abre el enlace que te mandaron.</div>}
@@ -52,8 +52,8 @@ function Quiz() {
           <div className="therm" style={{ marginBottom: 24 }}><i style={{ width: `${((pos - 1) / TOTAL) * 100}%` }} /></div>
           {round ? (
             <div className="cols" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 12 }}>
-              <button className="opt" onClick={() => pick('a')} style={{ minHeight: 280, cursor: 'pointer', color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 24, background: 'var(--surface)', border: '2px solid var(--line)', font: '600 20px var(--font-display)' }}>{round.option_a}</button>
-              <button className="opt hot" onClick={() => pick('b')} style={{ minHeight: 280, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 24, background: 'var(--accent)', color: 'var(--accent-ink)', border: '2px solid var(--accent)', font: '600 20px var(--font-display)' }}>{round.option_b}</button>
+              <button className="opt" onClick={() => pick('a')} style={{ minHeight: 420, cursor: 'pointer', color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 24, background: 'var(--surface)', border: '2px solid var(--line)', font: '600 20px var(--font-display)' }}>{round.option_a}</button>
+              <button className="opt hot" onClick={() => pick('b')} style={{ minHeight: 420, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 24, background: 'var(--accent)', color: 'var(--accent-ink)', border: '2px solid var(--accent)', font: '600 20px var(--font-display)' }}>{round.option_b}</button>
             </div>
           ) : caseId && <p style={{ color: 'var(--text-2)' }}>Cargando ronda…</p>}
         </>

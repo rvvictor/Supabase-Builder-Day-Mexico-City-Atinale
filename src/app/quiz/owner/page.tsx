@@ -80,13 +80,13 @@ function Owner() {
         {!cands.length && <button className="btn" onClick={propose} disabled={busy || !caseId}>Proponer regalos</button>}</div>
       {cachedUsed && <span className="badge-demo">RESPUESTA GUARDADA</span>}
       {cands.map((c, i) => (
-        <div key={c.id} className="surface" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 16, alignItems: 'center' }}>
+        <div key={c.id} className="surface" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 16, alignItems: 'start' }}>
           <span className="num" style={{ fontSize: 28 }}>{i + 1}</span>
           <div><h3 style={{ fontSize: 16 }}>{c.titulo}</h3><p style={{ color: 'var(--text-2)', fontSize: 14 }}>{c.porque}</p>
-            <div className="legend" style={{ marginTop: 8 }}>{c.pistas.map((p) => <span key={p} className="chip sm">{clueText[p] ?? 'pista'}</span>)}<span className="chip sm">${c.precio_min}–{c.precio_max}</span></div></div>
-          <button className={picked.includes(c.id) ? 'btn sm' : 'btn ghost sm'} aria-pressed={picked.includes(c.id)}
+            <div className="legend" style={{ marginTop: 8, gap: 8 }}>{c.pistas.map((p) => <span key={p} className="chip sm">{clueText[p] ?? 'pista'}</span>)}<span className="chip sm">${c.precio_min}–{c.precio_max}</span></div></div>
+          <button className="btn ghost sm" style={{ gridColumn: '2', justifySelf: 'start', ...(picked.includes(c.id) ? { borderColor: 'var(--text)' } : {}) }} aria-pressed={picked.includes(c.id)}
             onClick={() => setPicked((p) => (p.includes(c.id) ? p.filter((x) => x !== c.id) : p.length < 3 ? [...p, c.id] : p))}>
-            {picked.includes(c.id) ? 'Elegido' : 'Elegir'}</button>
+            {picked.includes(c.id) ? '✓ Elegido' : 'Elegir'}</button>
         </div>
       ))}
       {cands.length > 0 && !quizToken && <button className="btn" disabled={picked.length !== 3 || busy} onClick={launch}>Lanzar quiz a ciegas ({picked.length}/3)</button>}

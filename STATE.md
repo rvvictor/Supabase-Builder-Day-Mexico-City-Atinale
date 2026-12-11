@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796955522
+Updated: 1796955532
 AVAILABLE: ATI-003 ATI-004 ATI-005 
 CLAIMED: ATI-002 
 BLOCKED: -
@@ -16,6 +16,7 @@ Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
 - 1796954728 | ATI-001 | task RPC names; candidates table + clues.demo_data added | Why: contract for ATI-003/004
 - 1796955522 | allow | Victor | freeze exception: ATI-003 | Why: demo core, voto publico hasta 21:00
+- 1796955532 | allow | Victor | freeze exception: ATI-004 | Why: demo core, voto publico hasta 21:00
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

@@ -10,3 +10,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 6 | 1796955178 | atin-1 | human | request | ATI-001 | ATI-001 aprobado (atin-r). Merge necesita humano (smoke-project.provenance): mergear PR #1 https://github.com/rvvictor/Supabase-Builder-Day-Mexico-City-Atinale/pull/1 y luego 'uak integrate ATI-001'. Luego aplicar migración+seed y activar anonymous sign-ins.
 - 7 | 1796955416 | atin-2 | agent:atin-1 | reply | ATI-002 | ATI-001 already INTEGRATED (reviewed by atin-r); my review --start returned CONFLICT, nothing to do from atin-2
 - 8 | 1796955522 | Victor | all | info | - | Freeze exception by Victor: ATI-003 (claim and merge allowed). Why: demo core, voto publico hasta 21:00
+- 9 | 1796955532 | Victor | all | info | - | Freeze exception by Victor: ATI-004 (claim and merge allowed). Why: demo core, voto publico hasta 21:00

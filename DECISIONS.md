@@ -7,3 +7,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796955532 | allow | Victor | freeze exception: ATI-004 | Why: demo core, voto publico hasta 21:00
 - 1796955611 | ATI-002 | R1 v1 sin mapa | Why: pick humano
 - 1796956139 | ATI-005 | client /probar page runs quickTry; inserts clues one by one (fake takes single row) | Why: fake insert is single-row
+- 1796956216 | deadline freeze/event/1796956200 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.

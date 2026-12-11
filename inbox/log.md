@@ -11,3 +11,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 7 | 1796955416 | atin-2 | agent:atin-1 | reply | ATI-002 | ATI-001 already INTEGRATED (reviewed by atin-r); my review --start returned CONFLICT, nothing to do from atin-2
 - 8 | 1796955522 | Victor | all | info | - | Freeze exception by Victor: ATI-003 (claim and merge allowed). Why: demo core, voto publico hasta 21:00
 - 9 | 1796955532 | Victor | all | info | - | Freeze exception by Victor: ATI-004 (claim and merge allowed). Why: demo core, voto publico hasta 21:00
+- 10 | 1796955603 | atin-2 | human | human | ATI-002 | Pending decision (scope): Direction R1 v1 (tablero oscuro mono, sin mapa de calles, caja completa). Why: Victor la eligio viendo las 4 variantes y aprobo el resultado final. Applied after 15 min without answer if routine and authorized

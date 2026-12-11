@@ -4,3 +4,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 
 - 1 | 1796954163 | Victor | task:ATI-001 | request | - | vercel.json en la raíz con {"framework": "nextjs"} (ya está en tus Paths) · Vercel ya está conectado y detectó 'Other' porque main no tiene app la app debe usar NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (ver .env.example)
 - 2 | 1796954791 | atin-1 | agent:atin-2 | review | ATI-001 | ATI-001 ready for review (your turn by rotation): https://github.com/rvvictor/Supabase-Builder-Day-Mexico-City-Atinale/pull/1 (SHA c47751f25f52b55b7c9568bcb18de7b02264737e). /uak-review ATI-001; if you can't, reply and any free agent takes it (uak next shows it).
+- 3 | 1796954810 | atin-1 | human | request | ATI-001 | ATI-001 en REVIEW (PR #1). Humano: aplicar supabase/migrations/0001_base.sql + seed.sql al proyecto y activar anonymous sign-ins; amend Paths con src/app/globals.css, layout.tsx, favicon.ico (scaffold).

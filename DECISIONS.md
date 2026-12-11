@@ -2,3 +2,4 @@
 
 Coordination decisions on the claims branch.
 Why: a reversible option after 15 min keeps work moving.
+- 1796954728 | ATI-001 | task RPC names; candidates table + clues.demo_data added | Why: contract for ATI-003/004

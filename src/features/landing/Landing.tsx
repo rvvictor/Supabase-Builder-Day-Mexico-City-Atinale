@@ -2,9 +2,17 @@ import Link from "next/link";
 import "./landing.css";
 
 const STEPS = [
-  { n: "01", t: "Los amigos sueltan pistas", p: "Sin cuenta, en segundos. Aparecen en vivo en el tablero." },
-  { n: "02", t: "Recibes 5 regalos con su porqué", p: "Cada tarjeta muestra las pistas que la justifican." },
-  { n: "03", t: "Ella juega y escoge sin saberlo", p: "Un quiz de \"¿esto o esto?\". Ella nunca ve su expediente." },
+  { n: "01", t: "Crea el caso", p: "Obtienes el link de agentes y un QR grande: \"Sé agente\".", hot: false },
+  { n: "02", t: "Los amigos sueltan pistas", p: "Sin cuenta, en segundos. Aparecen en vivo: \"3 agentes aportando ahora\".", hot: false },
+  { n: "03", t: "Proponer regalos", p: "5 tarjetas, cada una con las pistas que la justifican.", hot: false },
+  { n: "04", t: "Eliges 3 y lanzas el quiz", p: "Un link o QR: \"¿Qué tipo de duende navideño eres?\"", hot: false },
+  { n: "05", t: "Ella juega 8 rondas", p: "\"¿Esto o esto?\". Tú ves las respuestas en vivo y al candidato ganador.", hot: false },
+  { n: "06", t: "Ella no ve su expediente", p: "Como destinataria, dos consultas devuelven 0 filas.", hot: true },
+];
+const ROLES = [
+  { tg: "Dueño · quien regala", t: "Saber sin preguntar", p: "Descubre qué quiere de verdad, sin arruinar la sorpresa." },
+  { tg: "Agente · amigo, sin cuenta", t: "Una pista en segundos", p: "Sin registro. Abres el link y sueltas lo que sabes." },
+  { tg: "Destinataria · Mariana", t: "Solo juega", p: "Un quiz divertido. Nunca ve su expediente." },
 ];
 
 export function Landing() {
@@ -19,7 +27,7 @@ export function Landing() {
             <Link className="btn lp-big" href="/probar">Probar ahora</Link>
             <a className="btn ghost lp-big" href="#wow">Ver el truco</a>
           </div>
-          <p className="lp-note">Sin cuenta ni formulario: abre un caso de ejemplo con 6 pistas.</p>
+          <div className="lp-stats"><div><b>5</b>candidatos</div><div><b>8</b>rondas de quiz</div><div><b>60<i className="lp-ar">→</i>90</b>termómetro</div></div>
         </div>
         <div className="lp-stage" role="img" aria-label="Tablero del caso: cuatro pistas llevan a un regalo y el termómetro sube de 60 a 90">
           <svg aria-hidden="true" viewBox="-30 0 760 640" preserveAspectRatio="xMidYMid meet" style={{ overflow: "hidden" }}>
@@ -75,7 +83,7 @@ export function Landing() {
             </div>
             <div className="lp-t">
               <small>Termómetro de confianza</small>
-              <div className="lp-bigtherm num"><span>60</span>→<b>90</b></div>
+              <div className="lp-bigtherm num"><span>60</span><i className="lp-ar">→</i><b>90</b></div>
             </div>
           </div>
         </div>
@@ -83,16 +91,31 @@ export function Landing() {
 
       <section id="como" className="lp-sec">
         <div className="lp-wrap">
-          <h2>Tres pasos. <em>Cero preguntas</em> a ella.</h2>
-          <ol className="lp-steps">
+          <h2>6 pasos. <em>0 preguntas</em> a ella.</h2>
+          <div className="lp-steps">
             {STEPS.map((s) => (
-              <li key={s.n}>
-                <span className="lp-n num">{s.n}</span>
+              <div key={s.n} className={`lp-step${s.hot ? " hot" : ""}`}>
+                <div className="lp-n num">{s.n}</div>
                 <h3>{s.t}</h3>
                 <p>{s.p}</p>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-sec">
+        <div className="lp-wrap">
+          <h2>Tres papeles, <em>cero fricción.</em></h2>
+          <div className="lp-roles">
+            {ROLES.map((r) => (
+              <div key={r.tg} className="lp-role">
+                <div className="lp-tg">{r.tg}</div>
+                <h3>{r.t}</h3>
+                <p>{r.p}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -110,7 +133,7 @@ export function Landing() {
 
       <section className="lp-sec lp-final">
         <div className="lp-wrap">
-          <h2>Ábrelo en un toque.</h2>
+          <h2>Ábrelo <em>en un toque.</em></h2>
           <div className="lp-acts">
             <Link className="btn lp-big" href="/probar">Probar ahora</Link>
             <Link className="btn ghost lp-big" href="/caso/nuevo">Crear mi caso</Link>

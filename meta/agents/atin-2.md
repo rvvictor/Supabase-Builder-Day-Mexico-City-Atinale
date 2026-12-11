@@ -1,11 +1,11 @@
 # atin-2
 Agent: atin-2
 Started: 1796953958
-Events: 4
-Events-Since-Checkpoint: 4
-Checkpoints: 0
+Events: 5
+Events-Since-Checkpoint: 0
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1796955611
 Human: Victor
 Last-Session: atin-2-1796953956
-Updated: 1796955603
+Updated: 1796955611

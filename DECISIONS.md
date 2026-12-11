@@ -5,3 +5,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796954728 | ATI-001 | task RPC names; candidates table + clues.demo_data added | Why: contract for ATI-003/004
 - 1796955522 | allow | Victor | freeze exception: ATI-003 | Why: demo core, voto publico hasta 21:00
 - 1796955532 | allow | Victor | freeze exception: ATI-004 | Why: demo core, voto publico hasta 21:00
+- 1796955611 | ATI-002 | R1 v1 sin mapa | Why: pick humano

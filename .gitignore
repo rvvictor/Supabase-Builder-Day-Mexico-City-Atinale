@@ -12,3 +12,11 @@ node_modules/
 dist/
 .DS_Store
 .uak-shots/
+
+# next/ts/test
+next-env.d.ts
+*.tsbuildinfo
+/coverage
+/test-results
+/playwright-report
+.vercel

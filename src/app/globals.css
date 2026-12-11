@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* Atínale · tokens + kit classes (design lock ATI-002). Direction: R1 v1 "Tablero oscuro mono". */
 :root{
   --bg:#0d1117; --surface:#161c25; --surface-2:#080b10; --line:#2a3340;

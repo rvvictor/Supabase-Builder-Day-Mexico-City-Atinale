@@ -1,5 +1,6 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796953274	start	-	1	-	10000	-	claude-code
 1796953274	start	-	1	-	9000	-	claude-code
 1796953274	clock	-	0	-	0	-	claude-code
@@ -16,3 +17,24 @@
 1796953356	lint	-	0	-	11000	-	claude-code
 1796953367	plan	ATI-004	0	-	14000	victor-1	claude-code
 1796953390	plan	ATI-004	0	-	5000	victor-1	claude-code
+1796953967	bb	-	0	-	4000	-	claude-code
+1796953967	graph	-	0	-	2000	-	claude-code
+1796953623	lint	-	0	-	5000	-	claude-code
+1796953629	plan	ATI-005	0	-	4000	victor-1	claude-code
+1796953721	lint	-	0	-	3000	-	claude-code
+1796953724	next	-	0	-	5000	-	claude-code
+1796953967	start	-	0	-	20000	-	claude-code
+1796953827	register-reviewer	-	0	-	6000	Victor	claude-code
+1796953871	next	-	0	-	4000	victor-1	claude-code
+1796953878	next	-	0	-	0	victor-1	claude-code
+1796953881	next	-	0	-	0	victor-1	claude-code
+1796953881	status	-	0	-	0	-	claude-code
+1796953915	retire	-	0	-	6000	Victor	claude-code
+1796953967
+1796953921	next	-	1	-	1000	atin-1	claude-code
+1796953927	next	-	0	-	0	atin-1	claude-code
+1796953939	claim	ATI-001	0	-	5000	atin-1	claude-code
+1796953944	inbox	-	0	-	3000	atin-1	claude-code
+1796953947	next	-	0	-	1000	atin-2	claude-code
+1796953958	claim	ATI-002	0	-	5000	atin-2	claude-code
+1796953963	inbox	-	0	-	4000	atin-2	claude-code

@@ -1,18 +1,18 @@
 # STATE
 
 Phase: feature freeze; authorized fixes, rehearsal and submission only
-Updated: 1796956293
+Updated: 1796956343
 AVAILABLE: -
-CLAIMED: ATI-003 ATI-004 ATI-005 
+CLAIMED: ATI-003 ATI-004 
 BLOCKED: -
-REVIEW: -
+REVIEW: ATI-005 
 INTEGRATED: ATI-001 ATI-002 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
 ATI-003 | CLAIMED | atin-1 | until 1796958679
 ATI-004 | CLAIMED | atin-2 | until 1796958715
-ATI-005 | CLAIMED | atin-3 | until 1796958839
+ATI-005 | REVIEW | atin-3 | until 1796970743
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):

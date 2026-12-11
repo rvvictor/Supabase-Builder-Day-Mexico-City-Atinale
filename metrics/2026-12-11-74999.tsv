@@ -1,6 +1,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796953274	start	-	1	-	10000	-	claude-code
 1796953274	start	-	1	-	9000	-	claude-code
 1796953274	clock	-	0	-	0	-	claude-code
@@ -38,3 +39,52 @@
 1796953947	next	-	0	-	1000	atin-2	claude-code
 1796953958	claim	ATI-002	0	-	5000	atin-2	claude-code
 1796953963	inbox	-	0	-	4000	atin-2	claude-code
+1796953967	hook-next	-	0	-	5000	atin-2	claude-code
+1796953967	hook-next	-	0	-	5000	atin-1	claude-code
+1796953976	status	ATI-002	0	-	1000	atin-2	claude-code
+1796954741	clock	-	2	-	0	atin-2	claude-code
+1796954741	design	-	-	-	-	atin-2	claude-code
+1796954741	design	-	-	-	-	atin-2	claude-code
+1796953973	hook-pr-sync	ATI-002	0	-	39000	atin-2	claude-code
+1796953974	hook-pr-sync	ATI-001	0	-	40000	atin-1	claude-code
+1796953977	hook-inbox	-	0	-	38000	atin-1	claude-code
+1796953980	hook-inbox	-	0	-	39000	atin-2	claude-code
+1796953977	hook-inbox	-	0	-	42000	atin-2	claude-code
+1796953978	status	ATI-001	0	-	42000	atin-1	claude-code
+1796954012	hook-status	-	0	-	16000	atin-2	claude-code
+1796954013	hook-status	-	0	-	15000	atin-1	claude-code
+1796954017	hook-inbox	-	0	-	13000	atin-2	claude-code
+1796953996	hook-inbox	-	0	-	36000	atin-1	claude-code
+1796954024	inbox	-	0	-	15000	atin-1	claude-code
+1796954029	hook-inbox	-	0	-	13000	atin-1	claude-code
+1796954025	hook-heartbeat	ATI-002	0	-	71000	atin-2	claude-code
+1796954025	hook-inbox	-	0	-	20000	atin-2	claude-code
+1796954025	hook-inbox	-	0	-	22000	atin-2	claude-code
+1796954044	hook-status	-	0	-	4000	atin-2	claude-code
+1796954044	hook-inbox	-	0	-	6000	atin-1	claude-code
+1796954047	hook-heartbeat	ATI-001	0	-	82000	atin-1	claude-code
+1796954055	hook-status	-	0	-	0	atin-1	claude-code
+1796954741	design	-	-	-	-	atin-2	claude-code
+1796954072	hook-inbox	-	0	-	3000	atin-2	claude-code
+1796954741	design	-	-	-	-	atin-2	claude-code
+1796954100	hook-inbox	-	0	-	5000	atin-1	claude-code
+1796954163	msg	-	0	-	15000	Victor	claude-code
+1796954201	hook-inbox	-	0	-	5000	atin-2	claude-code
+1796954208	dash	-	0	-	7770	-	claude-code
+1796954741	design	-	-	-	-	atin-2	claude-code
+1796954741	design	-	-	-	-	atin-2	claude-code
+1796954741	design	-	-	-	-	atin-2	claude-code
+1796954284	status	-	0	-	11000	-	claude-code
+1796954288	hook-pr-sync	ATI-002	0	-	34000	atin-2	claude-code
+1796954322	hook-status	-	0	-	21000	atin-2	claude-code
+1796954405	hook-pr-sync	ATI-001	0	-	6000	atin-1	claude-code
+1796954406	hook-inbox	-	0	-	8000	atin-1	claude-code
+1796954411	hook-status	-	0	-	12000	atin-1	claude-code
+1796954569	status	-	0	-	5000	-	claude-code
+1796954642	hook-inbox	-	0	-	6000	atin-1	claude-code
+1796954741	red	ATI-001	0	-	9000	atin-1	claude-code
+1796954741	deploy	-	0	-	0	atin-1	claude-code
+1796954705	init-smoke	-	0	-	4000	atin-1	claude-code
+1796954713	hook-pr-sync	ATI-001	0	-	7000	atin-1	claude-code
+1796954720	hook-status	-	0	-	6000	atin-1	claude-code
+1796954728	checkpoint	ATI-001	0	-	5000	atin-1	claude-code

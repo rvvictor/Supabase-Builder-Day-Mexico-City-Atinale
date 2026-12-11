@@ -3,7 +3,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getSupabase } from '@/lib/supabase/client';
 import { proposeWithFallback } from '@/features/candidates/propose';
-import { CACHED_DEMO } from '@/features/candidates/cached';
+import { CACHED_DEMO, DEMO_CLUE_TEXT } from '@/features/candidates/cached';
 import { rankWinner } from '@/features/quiz/ranking';
 import type { GiftCandidate, ProposeGiftsResponse, QuizAnswerRow, QuizRoundRow } from '@/lib/types';
 
@@ -18,6 +18,15 @@ function Owner() {
   const [quizToken, setQuizToken] = useState<string>();
   const [therm, setTherm] = useState<number | null>(null);
   const [winner, setWinner] = useState<string | null>(null);
+  const [clueText, setClueText] = useState<Record<string, string>>(DEMO_CLUE_TEXT);
+
+  useEffect(() => {
+    if (!caseId) return;
+    getSupabase().from('clues').select('id,body').eq('case_id', caseId)
+      .then(({ data }: { data: { id: string; body: string | null }[] | null }) => {
+        if (data?.length) setClueText((m) => ({ ...m, ...Object.fromEntries(data.map((c) => [c.id, c.body ?? 'pista'])) }));
+      }, () => {});
+  }, [caseId]);
 
   async function propose() {
     setBusy(true);
@@ -74,7 +83,7 @@ function Owner() {
         <div key={c.id} className="surface" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 16, alignItems: 'center' }}>
           <span className="num" style={{ fontSize: 28 }}>{i + 1}</span>
           <div><h3 style={{ fontSize: 16 }}>{c.titulo}</h3><p style={{ color: 'var(--text-2)', fontSize: 14 }}>{c.porque}</p>
-            <div className="legend" style={{ marginTop: 8 }}>{c.pistas.map((p) => <span key={p} className="chip sm">{p}</span>)}<span className="chip sm">${c.precio_min}–{c.precio_max}</span></div></div>
+            <div className="legend" style={{ marginTop: 8 }}>{c.pistas.map((p) => <span key={p} className="chip sm">{clueText[p] ?? 'pista'}</span>)}<span className="chip sm">${c.precio_min}–{c.precio_max}</span></div></div>
           <button className={picked.includes(c.id) ? 'btn sm' : 'btn ghost sm'} aria-pressed={picked.includes(c.id)}
             onClick={() => setPicked((p) => (p.includes(c.id) ? p.filter((x) => x !== c.id) : p.length < 3 ? [...p, c.id] : p))}>
             {picked.includes(c.id) ? 'Elegido' : 'Elegir'}</button>

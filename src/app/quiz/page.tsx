@@ -43,7 +43,7 @@ function Quiz() {
   }
 
   return (
-    <main className="page"><div className="layout-flow" style={{ maxWidth: 720 }}>
+    <main className="page"><style>{'.navbar .seg{display:none}'}</style><div className="layout-flow" style={{ maxWidth: 720 }}>
       <div className="page-header"><div><h1>¿Qué tipo de duende navideño eres?</h1>{!done && <p>Ronda {pos} de {TOTAL} · elige sin pensar</p>}</div></div>
       {error && <div className="surface">{error}</div>}
       {!error && !token && <div className="surface">Abre el enlace que te mandaron.</div>}

@@ -11,3 +11,9 @@ export const CACHED_DEMO: ProposeGiftsResponse = {
   ],
   falta: [],
 };
+
+/** Readable text for the demo clue ids, so the screen never shows raw ids. */
+export const DEMO_CLUE_TEXT: Record<string, string> = {
+  'demo-1': 'ama el café de olla', 'demo-2': 'vive entre plantas', 'demo-3': 'no usa joyería',
+  'demo-4': 'teje cuando se estresa', 'demo-5': 'le gusta lo artesanal',
+};

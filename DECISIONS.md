@@ -10,3 +10,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796956216 | deadline freeze/event/1796956200 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
 - 1796956552 | deadline decision/ATI-002-1796955603/1796956503 | BLOCKED_OTHER_TASK | Option: Direction R1 v1 (tablero oscuro mono, sin mapa de calles, caja completa); Why: Victor la eligio viendo las 4 variantes y aprobo el resultado final; no money, accounts, publishing or scope expansion.
 - 1796956715 | ATI-005 | recorded INTEGRATED without a review by Victor | Why: merge urgente antes del cierre
+- 1796956850 | ATI-004 | recorded INTEGRATED without a review by Victor | Why: merge urgente antes del cierre

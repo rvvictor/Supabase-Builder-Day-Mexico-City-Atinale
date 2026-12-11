@@ -5,17 +5,16 @@ An owner is not a prerequisite for everyone: consumers work on published contrac
 
 | Pattern | Owner task |
 |---|---|
-| pyproject.toml | HACK-001 |
-| uv.lock | HACK-001 |
-| package.json | HACK-001 |
-| package-lock.json | HACK-001 |
-| web/package.json | HACK-001 |
-| web/package-lock.json | HACK-001 |
-| app/main.py | HACK-001 |
-| web/src/App.tsx | HACK-001 |
-| app/schemas/ | HACK-002 |
-| web/DESIGN.md | HACK-002 |
-| .github/workflows/ | HACK-001 |
-| .uak/PROJECT.md | HACK-001 |
-
-Delete rows for technologies you don't use. `/uak-plan` creates HACK-001 (setup) and HACK-002 (contract).
+| package.json | ATI-001 |
+| package-lock.json | ATI-001 |
+| next.config.ts | ATI-001 |
+| vercel.json | ATI-001 |
+| src/lib/types.ts | ATI-001 |
+| src/lib/supabase/ | ATI-001 |
+| src/lib/fakes/ | ATI-001 |
+| supabase/migrations/ | ATI-001 |
+| src/app/layout.tsx | ATI-002 |
+| src/app/globals.css | ATI-002 |
+| src/components/ui/ | ATI-002 |
+| web/DESIGN.md | ATI-002 |
+| .uak/PROJECT.md | ATI-001 |

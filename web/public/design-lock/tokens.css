@@ -19,9 +19,9 @@ h1,h2,h3,.mono{font-family:var(--font-display);font-weight:600;letter-spacing:-.
 .navbar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
 .brand{display:flex;gap:10px;align-items:center;font:600 16px var(--font-display);color:var(--text);text-decoration:none}
 .brand i{width:14px;height:14px;background:var(--accent);transform:rotate(45deg);display:block}
-.seg{display:flex;border:2px solid var(--line)}
+.seg{display:flex;gap:8px}
 .seg a{padding:0 16px;height:36px;display:flex;align-items:center;font:600 12px var(--font-display);color:var(--text-2);text-decoration:none;letter-spacing:.04em}
-.seg a[aria-current=page]{background:var(--accent);color:var(--accent-ink)}
+.seg a[aria-current=page]{color:var(--text);box-shadow:inset 0 -3px 0 var(--text)}
 .page{width:100%;max-width:var(--content);margin:0 auto;padding:32px 24px 64px;flex:1}
 .page-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
 .page-header h1{font-size:var(--fs-5);line-height:1.1}
@@ -58,3 +58,13 @@ textarea.input{height:120px;padding:12px 16px;resize:none}
 .therm i{display:block;height:100%;background:var(--accent)}
 @media (max-width:900px){.layout-dashboard{grid-template-columns:1fr}.navbar{padding:0 16px}.page{padding:24px 16px 48px}.seg a{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* P1 fixes (design-critic): one container level, quiz options big, motif stage */
+.board-flat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rows{border-bottom:2px solid var(--line)}
+.stage{background:var(--surface);border:2px solid var(--line);aspect-ratio:4/3;display:block;width:100%}
+.opt{min-height:340px}
+.cand .n{color:var(--text)}
+.chip[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.qr{width:160px;height:160px;background:var(--text);display:grid;place-items:center;color:var(--bg);font:600 12px var(--font-display)}
+@media (max-width:600px){.board-flat{grid-template-columns:1fr}.opt{min-height:200px}}
